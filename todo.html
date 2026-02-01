@@ -108,20 +108,27 @@
 </div>
 
 <script>
-    var lc=document.getElementById("lc")
-    var ip=document.getElementById("ip")
+    const lc = document.getElementById("lc");
+    const ip = document.getElementById("ip");
 
-    function add(){
-        if (ip.value.trim() === "") return;
+    function add() {
+        const task = ip.value.trim();
+        if (task === "") return;
 
-          var litem=document.createElement("li")
-          litem.innerHTML=ip.value+"<button onclick='del(event)'>del</button>"
-          lc.append(litem)
+        const litem = document.createElement("li");
+        litem.textContent = task;
+
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "del";
+        delBtn.onclick = () => litem.remove();
+
+        litem.appendChild(delBtn);
+        lc.appendChild(litem);
+
+        ip.value = ""; 
+          
     }
 
-    function del(){
-        event.target.parentElement.remove()
-    }
 </script>
 
 </body>
