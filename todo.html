@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <title>My To-Do App</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            width: 360px;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .input-area {
+            display: flex;
+            gap:10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .add-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .add-btn:hover {
+            background: #5a6fe0;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            background: #f3f4f6;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            transition:all 0.3s ease;
+        }
+        li:hover{
+            transform:scale(1.02);
+        }
+        li button {
+            background: #ff5c5c;
+            border: none;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        li button:hover {
+            background: #e64545;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>✨ My To-Do List</h2>
+
+    <div class="input-area">
+        <input id="ip" placeholder="Enter a task">
+        <button class="add-btn" onclick="add()">Add</button>
+    </div>
+
+    <ul id="lc"></ul>
+</div>
+
+<script>
+    var lc=document.getElementById("lc")
+    var ip=document.getElementById("ip")
+
+    function add(){
+        if (ip.value.trim() === "") return;
+
+          var litem=document.createElement("li")
+          litem.innerHTML=ip.value+"<button onclick='del(event)'>del</button>"
+          lc.append(litem)
+    }
+
+    function del(){
+        event.target.parentElement.remove()
+    }
+</script>
+
+</body>
+</html>
